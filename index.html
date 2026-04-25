@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DecentID — Decentralized Identity for Students & Professionals</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===================== BACKGROUND PARALLAX CANVAS ===================== -->
+<canvas id="bgCanvas"></canvas>
+<div class="scroll-progress"></div>
+
+<!-- ===================== NAV ===================== -->
+<nav id="mainNav">
+  <div class="nav-logo">
+    <span class="logo-hex">⬡</span>
+    <span class="logo-text">Decent<span class="accent">ID</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#issuer">🏛 Issuer</a></li>
+    <li><a href="#wallet">👤 Wallet</a></li>
+    <li><a href="#verifier">🔍 Verify</a></li>
+    <li><a href="#explorer">📊 Explorer</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline" onclick="openModal('loginModal')">Login</button>
+    <button class="btn-glow" onclick="openModal('registerModal')">Get Started</button>
+  </div>
+  <button class="hamburger" id="hamburger">☰</button>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero" class="section hero-section">
+  <div class="hero-content">
+    <div class="badge-pill">🔗 Powered by Blockchain + IPFS</div>
+    <h1 class="hero-title">
+      Your Credentials,<br/>
+      <span class="gradient-text">Unbreakable.</span>
+    </h1>
+    <p class="hero-sub">
+      Issue, store, and verify academic & professional credentials on a tamper-proof decentralized network. No fakes. No middlemen. No trust issues.
+    </p>
+    <div class="hero-cta">
+      <button class="btn-glow big" onclick="openModal('registerModal')">Create Your Identity</button>
+      <button class="btn-outline big" onclick="scrollTo('#verifier')">Verify a Credential</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="12847">0</span><span class="stat-label">Credentials Issued</span></div>
+      <div class="stat"><span class="stat-num" data-target="3402">0</span><span class="stat-label">Verified Identities</span></div>
+      <div class="stat"><span class="stat-num" data-target="198">0</span><span class="stat-label">Partner Institutions</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="id-card floating">
+      <div class="id-card-header">
+        <span class="id-chip">◈ VERIFIED</span>
+        <span class="id-network">Ethereum Mainnet</span>
+      </div>
+      <div class="id-avatar">🎓</div>
+      <div class="id-name">Arjun Sharma</div>
+      <div class="id-did">did:ethr:0x4Fa...8c3F</div>
+      <div class="id-badges">
+        <span class="cred-badge">B.Tech CSE</span>
+        <span class="cred-badge">AWS Certified</span>
+        <span class="cred-badge">IIT Delhi</span>
+      </div>
+      <div class="id-qr">
+        <div class="qr-mock"></div>
+        <span>Scan to Verify</span>
+      </div>
+      <div class="id-hash">IPFS: QmX7k...n3Pq</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll to Explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section id="how" class="section how-section">
+  <div class="section-header">
+    <div class="section-tag">Architecture</div>
+    <h2>How DecentID Works</h2>
+    <p>Three layers of trustless verification powered by Ethereum smart contracts and IPFS distributed storage.</p>
+  </div>
+  <div class="flow-grid">
+    <div class="flow-card" data-step="01">
+      <div class="flow-icon">🏛</div>
+      <h3>Institution Issues</h3>
+      <p>Accredited institutions sign credentials using their private key and store the credential metadata on IPFS.</p>
+      <div class="flow-tech">Smart Contract → IPFS Pin</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-card" data-step="02">
+      <div class="flow-icon">👤</div>
+      <h3>Student Holds</h3>
+      <p>The credential hash is written to the Ethereum blockchain and linked to the student's DID (Decentralized Identifier).</p>
+      <div class="flow-tech">DID + Blockchain Anchor</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-card" data-step="03">
+      <div class="flow-icon">🔍</div>
+      <h3>Employer Verifies</h3>
+      <p>Anyone can verify in real-time by checking the on-chain hash against the IPFS document — zero trust required.</p>
+      <div class="flow-tech">On-chain Proof + IPFS Verify</div>
+    </div>
+  </div>
+  <div class="blockchain-viz" id="blockchainViz"></div>
+</section>
+
+<!-- ===================== ISSUER PANEL ===================== -->
+<section id="issuer" class="section issuer-section">
+  <div class="section-header">
+    <div class="section-tag">🏛 Issuer Panel</div>
+    <h2>Issue Credentials</h2>
+    <p>For institutions, universities, and certification bodies</p>
+  </div>
+  <div class="panel-grid">
+    <div class="panel-sidebar">
+      <div class="sidebar-profile">
+        <div class="issuer-avatar">🏛</div>
+        <div class="issuer-name">IIT Delhi</div>
+        <div class="issuer-did">did:ethr:0xABC...123</div>
+        <div class="issuer-badge verified">✓ Verified Issuer</div>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="active" onclick="showIssuerTab('issue')">📝 Issue New</li>
+        <li onclick="showIssuerTab('history')">📋 History</li>
+        <li onclick="showIssuerTab('revoke')">🚫 Revoke</li>
+        <li onclick="showIssuerTab('settings')">⚙️ Settings</li>
+      </ul>
+      <div class="sidebar-stats">
+        <div class="mini-stat"><span>847</span> Issued</div>
+        <div class="mini-stat"><span>12</span> Revoked</div>
+      </div>
+    </div>
+    <div class="panel-main">
+      <!-- Issue Tab -->
+      <div id="tab-issue" class="tab-content active">
+        <h3>Issue New Credential</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Recipient DID / Wallet Address</label>
+            <input type="text" id="recipientDID" placeholder="did:ethr:0x... or 0x..." class="cyber-input"/>
+          </div>
+          <div class="form-group">
+            <label>Recipient Name</label>
+            <input type="text" id="recipientName" placeholder="Full legal name" class="cyber-input"/>
+          </div>
+          <div class="form-group">
+            <label>Credential Type</label>
+            <select class="cyber-input" id="credType">
+              <option>Bachelor of Technology</option>
+              <option>Master of Science</option>
+              <option>PhD</option>
+              <option>Professional Certificate</option>
+              <option>Course Completion</option>
+              <option>Internship Certificate</option>
+              <option>Skills Badge</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Specialization / Field</label>
+            <input type="text" id="credField" placeholder="Computer Science & Engineering" class="cyber-input"/>
+          </div>
+          <div class="form-group">
+            <label>Issue Date</label>
+            <input type="date" id="issueDate" class="cyber-input"/>
+          </div>
+          <div class="form-group">
+            <label>Expiry Date (Optional)</label>
+            <input type="date" id="expiryDate" class="cyber-input"/>
+          </div>
+          <div class="form-group full">
+            <label>Grade / Score</label>
+            <input type="text" id="credGrade" placeholder="First Class with Distinction / 9.2 CGPA" class="cyber-input"/>
+          </div>
+          <div class="form-group full">
+            <label>Upload Supporting Document (PDF)</label>
+            <div class="file-drop" id="fileDrop" onclick="document.getElementById('fileInput').click()">
+              <span class="file-icon">📄</span>
+              <span id="fileLabel">Drop PDF or click to upload</span>
+              <input type="file" id="fileInput" accept=".pdf,.png,.jpg" style="display:none" onchange="handleFileSelect(event)"/>
+            </div>
+          </div>
+        </div>
+        <div class="action-row">
+          <button class="btn-glow" onclick="issueCredential()">
+            <span>⛓ Issue on Blockchain</span>
+          </button>
+          <button class="btn-outline" onclick="previewCredential()">Preview</button>
+        </div>
+        <div id="issueStatus" class="status-panel hidden"></div>
+      </div>
+      <!-- History Tab -->
+      <div id="tab-history" class="tab-content">
+        <h3>Issued Credentials History</h3>
+        <div class="search-bar">
+          <input type="text" placeholder="Search by name or DID..." class="cyber-input" oninput="filterHistory(this.value)"/>
+        </div>
+        <div class="cred-table" id="historyTable">
+          <!-- populated by JS -->
+        </div>
+      </div>
+      <!-- Revoke Tab -->
+      <div id="tab-revoke" class="tab-content">
+        <h3>Revoke a Credential</h3>
+        <p class="warn-text">⚠️ Revocation is permanent and recorded on-chain. The credential will be marked invalid for all future verifications.</p>
+        <div class="form-group">
+          <label>Credential Hash / Token ID</label>
+          <input type="text" id="revokeHash" placeholder="0x... or QmIPFS..." class="cyber-input"/>
+        </div>
+        <div class="form-group">
+          <label>Reason for Revocation</label>
+          <select class="cyber-input">
+            <option>Fraudulent Application</option>
+            <option>Academic Misconduct</option>
+            <option>Error in Issuance</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <button class="btn-danger" onclick="revokeCredential()">🚫 Revoke on Blockchain</button>
+        <div id="revokeStatus" class="status-panel hidden"></div>
+      </div>
+      <!-- Settings Tab -->
+      <div id="tab-settings" class="tab-content">
+        <h3>Issuer Settings</h3>
+        <div class="form-group">
+          <label>Institution Name</label>
+          <input type="text" value="IIT Delhi" class="cyber-input"/>
+        </div>
+        <div class="form-group">
+          <label>Official Website</label>
+          <input type="text" value="https://iitd.ac.in" class="cyber-input"/>
+        </div>
+        <div class="form-group">
+          <label>Signing Key (Public)</label>
+          <input type="text" value="0xABC...123DEF" class="cyber-input" readonly/>
+        </div>
+        <button class="btn-glow">Save Settings</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MY WALLET ===================== -->
+<section id="wallet" class="section wallet-section">
+  <div class="section-header">
+    <div class="section-tag">👤 My Wallet</div>
+    <h2>Your Digital Identity Vault</h2>
+    <p>All your credentials, cryptographically secured and always in your control</p>
+  </div>
+  <div class="wallet-container">
+    <div class="wallet-card">
+      <div class="wallet-header">
+        <div class="wallet-avatar">👤</div>
+        <div class="wallet-info">
+          <div class="wallet-name">Priya Mehta</div>
+          <div class="wallet-did">did:ethr:0x7f3a...b91c</div>
+          <div class="wallet-address">ETH: 0x7f3a4...b91c | IPFS Ready</div>
+        </div>
+        <div class="wallet-score">
+          <div class="score-ring">
+            <span>98</span>
+            <small>Trust Score</small>
+          </div>
+        </div>
+      </div>
+      <div class="wallet-creds" id="walletCreds">
+        <!-- populated by JS -->
+      </div>
+      <div class="wallet-actions">
+        <button class="btn-glow" onclick="shareCredential()">📤 Share Credential</button>
+        <button class="btn-outline" onclick="exportWallet()">💾 Export DID</button>
+        <button class="btn-outline" onclick="openModal('addCredModal')">➕ Add Credential</button>
+      </div>
+    </div>
+    <div class="wallet-sidebar">
+      <div class="activity-feed">
+        <h4>⚡ Recent Activity</h4>
+        <div id="activityFeed"><!-- JS --></div>
+      </div>
+      <div class="qr-share" id="qrShare">
+        <div class="qr-big">
+          <div class="qr-pattern" id="qrPattern"></div>
+        </div>
+        <p>Scan to verify all credentials</p>
+        <button class="btn-outline small" onclick="copyDID()">Copy DID Link</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VERIFIER ===================== -->
+<section id="verifier" class="section verifier-section">
+  <div class="section-header">
+    <div class="section-tag">🔍 Verifier</div>
+    <h2>Instant Credential Verification</h2>
+    <p>Real-time blockchain lookup — no institution calls, no delays</p>
+  </div>
+  <div class="verifier-container">
+    <div class="verify-input-block">
+      <div class="verify-tabs">
+        <button class="vtab active" onclick="switchVerifyTab('did')">By DID</button>
+        <button class="vtab" onclick="switchVerifyTab('hash')">By Hash</button>
+        <button class="vtab" onclick="switchVerifyTab('qr')">By QR</button>
+      </div>
+      <div id="verifyByDid" class="verify-tab-panel active">
+        <input type="text" id="verifyDid" placeholder="Enter DID: did:ethr:0x..." class="cyber-input big"/>
+        <button class="btn-glow wide" onclick="verifyCredential()">🔍 Verify Now</button>
+      </div>
+      <div id="verifyByHash" class="verify-tab-panel">
+        <input type="text" id="verifyHash" placeholder="Enter credential hash: 0x... or QmIPFS..." class="cyber-input big"/>
+        <button class="btn-glow wide" onclick="verifyByHash()">🔍 Verify Now</button>
+      </div>
+      <div id="verifyByQr" class="verify-tab-panel">
+        <div class="qr-scan-area" id="qrScanArea">
+          <span class="scan-icon">📷</span>
+          <p>Camera QR scanning simulation</p>
+          <button class="btn-outline" onclick="simulateQRScan()">Simulate Scan</button>
+        </div>
+      </div>
+    </div>
+    <div class="verify-result-block" id="verifyResult">
+      <div class="result-placeholder">
+        <div class="placeholder-icon">🔐</div>
+        <p>Enter a DID or credential hash to verify authenticity on-chain</p>
+      </div>
+    </div>
+  </div>
+  <div class="verify-features">
+    <div class="vf-card"><span>⚡</span><h4>Instant</h4><p>Results in under 3 seconds</p></div>
+    <div class="vf-card"><span>🔗</span><h4>On-Chain</h4><p>Direct Ethereum RPC query</p></div>
+    <div class="vf-card"><span>🌐</span><h4>IPFS Verified</h4><p>Document hash cross-check</p></div>
+    <div class="vf-card"><span>🆓</span><h4>Free Forever</h4><p>Open verification for all</p></div>
+  </div>
+</section>
+
+<!-- ===================== EXPLORER ===================== -->
+<section id="explorer" class="section explorer-section">
+  <div class="section-header">
+    <div class="section-tag">📊 Explorer</div>
+    <h2>Credential Blockchain Explorer</h2>
+    <p>Browse all on-chain credential transactions transparently</p>
+  </div>
+  <div class="explorer-container">
+    <div class="explorer-stats-row" id="explorerStats"></div>
+    <div class="explorer-search">
+      <input type="text" placeholder="Search by block, hash, DID, or institution..." class="cyber-input" id="explorerSearch" oninput="filterExplorer(this.value)"/>
+    </div>
+    <div class="explorer-table">
+      <div class="table-header">
+        <span>Block</span><span>Tx Hash</span><span>Type</span><span>Issuer</span><span>Recipient</span><span>Time</span><span>Status</span>
+      </div>
+      <div id="explorerRows"><!-- JS --></div>
+    </div>
+    <div class="explorer-chart">
+      <h4>📈 Credential Issuance Over Time</h4>
+      <canvas id="chartCanvas" height="120"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo"><span class="logo-hex">⬡</span><span class="logo-text">Decent<span class="accent">ID</span></span></div>
+      <p>Trustless credentials for the digital age. Built on Ethereum. Stored on IPFS. Owned by you.</p>
+      <div class="social-links">
+        <a href="#">GitHub</a><a href="#">Discord</a><a href="#">Docs</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h5>Product</h5>
+      <a href="#issuer">Issuer Panel</a><a href="#wallet">My Wallet</a><a href="#verifier">Verifier</a><a href="#explorer">Explorer</a>
+    </div>
+    <div class="footer-links">
+      <h5>Technology</h5>
+      <a href="#">Smart Contracts</a><a href="#">IPFS Integration</a><a href="#">DID Spec</a><a href="#">API Docs</a>
+    </div>
+    <div class="footer-network">
+      <h5>Network Status</h5>
+      <div class="net-stat"><span class="dot green"></span>Ethereum Mainnet</div>
+      <div class="net-stat"><span class="dot green"></span>IPFS Gateway</div>
+      <div class="net-stat"><span class="dot green"></span>Smart Contract</div>
+      <div class="net-stat"><span class="dot yellow"></span>Polygon Bridge</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 DecentID. Open Source under MIT License.</span>
+    <span>Block #21,847,302 | Gas: 24 Gwei</span>
+  </div>
+</footer>
+
+<!-- ===================== MODALS ===================== -->
+<!-- Login Modal -->
+<div id="loginModal" class="modal-overlay" onclick="closeOnOverlay(event,'loginModal')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <h2>Welcome Back</h2>
+    <p class="modal-sub">Connect your wallet or sign in</p>
+    <div class="wallet-connect-btns">
+      <button class="wallet-btn" onclick="connectWallet('metamask')"><span>🦊</span> MetaMask</button>
+      <button class="wallet-btn" onclick="connectWallet('walletconnect')"><span>🔵</span> WalletConnect</button>
+      <button class="wallet-btn" onclick="connectWallet('coinbase')"><span>🔷</span> Coinbase Wallet</button>
+    </div>
+    <div class="divider">or sign in with email</div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="you@university.edu" class="cyber-input" id="loginEmail"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" placeholder="••••••••" class="cyber-input" id="loginPass"/>
+    </div>
+    <button class="btn-glow wide" onclick="loginUser()">Sign In</button>
+    <p class="modal-switch">Don't have an account? <a onclick="switchModal('loginModal','registerModal')">Register</a></p>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div id="registerModal" class="modal-overlay" onclick="closeOnOverlay(event,'registerModal')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+    <h2>Create Identity</h2>
+    <p class="modal-sub">Generate your Decentralized ID</p>
+    <div class="role-select">
+      <div class="role-card active" onclick="selectRole(this,'student')">🎓<br/>Student</div>
+      <div class="role-card" onclick="selectRole(this,'professional')">💼<br/>Professional</div>
+      <div class="role-card" onclick="selectRole(this,'institution')">🏛<br/>Institution</div>
+      <div class="role-card" onclick="selectRole(this,'employer')">🔍<br/>Employer</div>
+    </div>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" placeholder="Arjun Sharma" class="cyber-input" id="regName"/>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="arjun@iitd.ac.in" class="cyber-input" id="regEmail"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" placeholder="••••••••" class="cyber-input" id="regPass"/>
+    </div>
+    <button class="btn-glow wide" onclick="registerUser()">Generate DID & Register</button>
+    <p class="modal-switch">Already registered? <a onclick="switchModal('registerModal','loginModal')">Sign In</a></p>
+  </div>
+</div>
+
+<!-- Credential Preview Modal -->
+<div id="previewModal" class="modal-overlay" onclick="closeOnOverlay(event,'previewModal')">
+  <div class="modal-box wide">
+    <button class="modal-close" onclick="closeModal('previewModal')">✕</button>
+    <h2>Credential Preview</h2>
+    <div id="previewContent" class="preview-cred-card"><!-- JS --></div>
+    <div class="action-row">
+      <button class="btn-glow" onclick="issueCredential(); closeModal('previewModal')">⛓ Confirm & Issue</button>
+      <button class="btn-outline" onclick="closeModal('previewModal')">Edit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Notification toast -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
